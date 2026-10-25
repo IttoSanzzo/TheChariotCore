@@ -75,6 +75,7 @@ services:
       - pgadmin-data:/var/lib/pgadmin
     env_file:
       - ./enviroment-files/.env.database
+    restart: always
 
   chariot-pgadmin:
     image: dpage/pgadmin4
