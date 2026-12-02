@@ -121,7 +121,7 @@ services:
 
   lavalink-server:
     container_name: lavalink-server
-    image: ghcr.io/lavalink-devs/lavalink:4
+    image: ghcr.io/lavalink-devs/lavalink:4-alpine
     env_file:
       - ./Lavalink/.env
     ports:

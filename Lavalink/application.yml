@@ -11,7 +11,7 @@ plugins:
       password: ${YT_CIPHER_PASSWORD}
     oauth:
       enabled: true
-      # refreshToken: ${LAVALINK_OAUTH_REFRESH_TOKEN}
+      refreshToken: ${LAVALINK_OAUTH_REFRESH_TOKEN}
     allowSearch: true # Whether "ytsearch:" and "ytmsearch:" can be used.
     allowDirectVideoIds: true # Whether just video IDs can match. If false, only complete URLs will be loaded.
     allowDirectPlaylistIds: true # Whether just playlist IDs can match. If false, only complete URLs will be loaded.
@@ -55,6 +55,10 @@ plugins:
       localFiles: false # Enable local files support with Spotify playlists. Please note `uri` & `isrc` will be `null` & `identifier` will be `"local"`
       preferAnonymousToken: false # Whether to use the anonymous token for resolving tracks, artists and albums. Spotify generated playlists are always resolved with the anonymous tokens since they do not work otherwise. This requires the customTokenEndpoint to be set.
       customTokenEndpoint: "http://localhost:8080/api/token" # Optional custom endpoint for getting the anonymous token. If not set, spotify's default endpoint will be used which might not work. The response must match spotify's anonymous token response format.
+
+  soundy:
+    enabled: true # set to false to disable Soundy without removing the jar
+
 lavalink:
   update-check: false
   plugins:
@@ -73,7 +77,7 @@ lavalink:
       # The default Youtube source is now deprecated and won't receive further updates. Please use https://github.com/lavalink-devs/youtube-source#plugin instead.
       youtube: false
       bandcamp: false
-      soundcloud: true
+      soundcloud: false
       twitch: true
       vimeo: false
       nico: false
