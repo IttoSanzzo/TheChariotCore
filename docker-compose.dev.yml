@@ -119,30 +119,6 @@ services:
     depends_on:
       - chariot-db
 
-  lavalink-server:
-    container_name: lavalink-server
-    image: ghcr.io/lavalink-devs/lavalink:4-alpine
-    env_file:
-      - ./Lavalink/.env
-    ports:
-      - "2333:2333"
-    volumes:
-      - ./Lavalink/application.yml:/opt/Lavalink/application.yml
-      - ./Lavalink/plugins/:/opt/Lavalink/plugins/
-      - ./Lavalink/logs/:/opt/Lavalink/logs/
-    depends_on:
-      - yt-cipher
-    restart: always
-
-  yt-cipher:
-    container_name: yt-cipher
-    image: ghcr.io/kikkia/yt-cipher:master
-    env_file:
-      - ./Lavalink/.env
-    ports:
-      - "8001:8001"
-    restart: always
-
 volumes:
   postgres-data:
     external: true

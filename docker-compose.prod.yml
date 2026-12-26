@@ -109,6 +109,8 @@ services:
     image: ghcr.io/kikkia/yt-cipher:master
     env_file:
       - ./Lavalink/.env
+    # environment:
+    # OVERRIDE_SCRIPT_VARIANT: IAS
     ports:
       - "8001:8001"
     restart: always
